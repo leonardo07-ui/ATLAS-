@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17120f">
+<title>Discover Tunisia | History & Archaeology Quiz</title>
+<style>
+:root{--bg:#f4efe5;--ink:#211a16;--dark:#17120f;--gold:#c79b52;--muted:#75695d;--card:#fffdf8;--green:#26734d;--red:#a63d35}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+header{background:linear-gradient(130deg,#17120f,#44301f);color:#fff;padding:28px 18px 24px;text-align:center;border-bottom:5px solid var(--gold)}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:#e3c48d;font:700 11px Arial,sans-serif}
+h1{font-size:clamp(30px,7vw,48px);margin:10px 0 6px} header p{margin:0;color:#eadfce;font:15px Arial,sans-serif}
+.wrap{max-width:780px;margin:22px auto;padding:0 14px 40px}
+.intro,.quiz,.result{background:var(--card);border:1px solid #dfd1bd;border-radius:18px;padding:20px;box-shadow:0 8px 24px #3c29100d}
+.intro{margin-bottom:16px} .intro strong{color:#805b2b}
+.rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#efe4d1;border-radius:99px;padding:7px 11px;font:12px Arial,sans-serif;color:#634b2d}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font:13px Arial,sans-serif;color:var(--muted);margin-bottom:8px}
+.track{height:8px;background:#e9e1d6;border-radius:99px;overflow:hidden;margin-bottom:20px} .bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.question{padding:16px 0;border-top:1px solid #eee5d8} .question:first-of-type{border-top:0}
+.qnum{font:700 11px Arial,sans-serif;letter-spacing:.1em;color:#9a713a;text-transform:uppercase;margin-bottom:8px}
+.qtext{font-size:19px;line-height:1.35;margin-bottom:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{border:1px solid #d9cbb8;background:#fff;border-radius:11px;padding:11px;text-align:left;font:14px Arial,sans-serif;color:#30251d;cursor:pointer;min-height:48px}
+.option:hover{border-color:var(--gold);background:#fcf7ed} .option.selected{border:2px solid #9a713a;background:#f8eedc}
+.option:disabled{cursor:default;opacity:1}
+button.primary{background:#211a16;color:white;border:0;border-radius:12px;padding:14px 18px;font:700 15px Arial,sans-serif;cursor:pointer;width:100%;margin-top:18px}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none;text-align:center;margin-top:16px} .score{font-size:52px;color:#8a642f;margin:8px} .win{color:var(--green)} .lose{color:var(--red)}
+.small{font:13px Arial,sans-serif;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#85796d;font:12px Arial,sans-serif;padding:20px}
+@media(max-width:520px){.options{grid-template-columns:1fr}.intro,.quiz,.result{padding:16px}}
+</style></head>
+<body>
+<header><div class="kicker">University Heritage Challenge</div><h1>Discover Tunisia</h1><p>History • Archaeology • El Jem • Heritage Protection</p></header>
+<main class="wrap">
+<section class="intro"><strong>Are you ready to become a Heritage Expert?</strong><p class="small">Answer 30 multiple-choice questions about Tunisia's history, archaeological sites, museums, conservation and the protection of cultural heritage.</p><div class="rules"><span class="pill">30 questions</span><span class="pill">1 point per correct answer</span><span class="pill">25/30 to win</span></div></section>
+<section class="quiz" id="quiz">
+<div class="progressrow"><span id="progressText">0 of 30 answered</span><span id="progressPct">0%</span></div><div class="track"><div class="bar" id="bar"></div></div>
+<div id="questions"></div>
+<button class="primary" id="submit" disabled>Finish Quiz & See My Score</button>
+</section>
+<section class="result" id="result" aria-live="polite"></section>
+<footer>Our Heritage Is Our Identity • Save the Past, Protect the Future</footer>
+</main>
+<script>
+const questions = [{"q": "Which ancient civilization founded Carthage?", "o": ["Roman", "Phoenician", "Greek", "Egyptian"], "a": 1}, {"q": "In which year was Carthage traditionally founded?", "o": ["814 BC", "146 BC", "500 BC", "100 AD"], "a": 0}, {"q": "What was the ancient Roman name of El Jem?", "o": ["Carthago", "Thysdrus", "Utica", "Hadrumetum"], "a": 1}, {"q": "What is the main historical monument of El Jem?", "o": ["A Roman theatre", "A Roman amphitheatre", "A castle", "A temple"], "a": 1}, {"q": "In which century was the El Jem Amphitheatre built?", "o": ["1st century BC", "2nd century AD", "3rd century AD", "5th century AD"], "a": 2}, {"q": "In which year was the El Jem Amphitheatre listed as a UNESCO World Heritage Site?", "o": ["1979", "1985", "1990", "2001"], "a": 1}, {"q": "Where is the Bardo National Museum located?", "o": ["Sousse", "Tunis", "Sfax", "Mahdia"], "a": 1}, {"q": "What is the Bardo Museum especially famous for?", "o": ["Roman mosaics", "Modern paintings", "Musical instruments", "Ancient weapons"], "a": 0}, {"q": "Where is the archaeological site of Dougga located?", "o": ["Northern Tunisia", "Southern Tunisia", "Djerba", "The Sahel"], "a": 0}, {"q": "Which ancient civilization is associated with Kerkouane?", "o": ["Roman", "Punic", "Byzantine", "Ottoman"], "a": 1}, {"q": "Who was the famous Carthaginian military commander?", "o": ["Julius Caesar", "Hannibal", "Augustus", "Alexander"], "a": 1}, {"q": "What is Byrsa?", "o": ["A hill in ancient Carthage", "A Roman road", "A museum in El Jem", "A Punic port"], "a": 0}, {"q": "What were the Antonine Baths?", "o": ["A Roman bath complex", "A military fort", "A theatre", "A marketplace"], "a": 0}, {"q": "What is the ancient name of the archaeological site of Sbeitla?", "o": ["Thysdrus", "Sufetula", "Carthage", "Utica"], "a": 1}, {"q": "Who founded Kairouan in 670 AD?", "o": ["Hannibal", "Uqba ibn Nafi", "Julius Caesar", "Hamilcar Barca"], "a": 1}, {"q": "What is stratigraphy in archaeology?", "o": ["The study of rock and soil layers", "The study of coins", "The study of ancient languages", "The restoration of statues"], "a": 0}, {"q": "What is an archaeological artifact?", "o": ["A natural mountain", "An object made or used by humans in the past", "A modern building", "A type of animal"], "a": 1}, {"q": "What is the main purpose of archaeological excavation?", "o": ["To find gold only", "To study remains of past human activity", "To build new roads", "To collect modern objects"], "a": 1}, {"q": "What is conservation in archaeology?", "o": ["Protecting archaeological objects from deterioration", "Selling ancient objects", "Moving monuments abroad", "Destroying damaged objects"], "a": 0}, {"q": "What does restoration mean?", "o": ["Repairing and recovering an object's condition", "Destroying old objects", "Hiding artifacts", "Selling historical objects"], "a": 0}, {"q": "What is archaeological looting?", "o": ["Illegal removal of archaeological objects", "Scientific documentation", "Museum education", "Legal restoration"], "a": 0}, {"q": "Which device helps protect a museum against theft?", "o": ["A telescope", "A CCTV camera", "A printer", "A projector"], "a": 1}, {"q": "What does provenance mean for an artifact?", "o": ["Its origin and ownership history", "Its market price", "Its weight", "Its color"], "a": 0}, {"q": "What is UNESCO?", "o": ["A United Nations organization for education, science and culture", "A Tunisian museum", "A Roman emperor", "An archaeological tool"], "a": 0}, {"q": "What was the main purpose of a Roman amphitheatre?", "o": ["Gladiatorial contests and public spectacles", "Religious classes", "Agriculture", "Trade in spices"], "a": 0}, {"q": "What are the small pieces used to create a mosaic called?", "o": ["Tesserae", "Strata", "Columns", "Fossils"], "a": 0}, {"q": "In which year did Rome destroy Carthage at the end of the Third Punic War?", "o": ["814 BC", "146 BC", "44 BC", "30 AD"], "a": 1}, {"q": "Which materials were commonly used to create ancient Roman mosaics?", "o": ["Small pieces of stone and glass", "Plastic", "Rubber", "Steel"], "a": 0}, {"q": "Why is documentation important during archaeological excavation?", "o": ["To record the location and context of discoveries", "To make objects more expensive", "To hide discoveries", "To speed up construction"], "a": 0}, {"q": "Who is responsible for protecting Tunisia's archaeological heritage?", "o": ["Only tourists", "Only museum visitors", "Authorities, specialists and society", "Only foreign organizations"], "a": 2}];
+const letters = ['A','B','C','D']; const answers = {};
+const root = document.getElementById('questions');
+questions.forEach((item,i)=>{
+ const section=document.createElement('section'); section.className='question';
+ const num=document.createElement('div'); num.className='qnum'; num.textContent='Question '+(i+1);
+ const q=document.createElement('div'); q.className='qtext'; q.textContent=item.q;
+ const opts=document.createElement('div'); opts.className='options';
+ item.o.forEach((choice,j)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='option'; b.textContent=letters[j]+'. '+choice;
+  b.addEventListener('click',()=>{
+   answers[i]=j; [...opts.children].forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); updateProgress();
+  });
+  opts.appendChild(b);
+ });
+ section.append(num,q,opts); root.appendChild(section);
+});
+function updateProgress(){
+ const n=Object.keys(answers).length; document.getElementById('progressText').textContent=n+' of 30 answered';
+ document.getElementById('progressPct').textContent=Math.round(n/30*100)+'%';
+ document.getElementById('bar').style.width=(n/30*100)+'%'; document.getElementById('submit').disabled=n!==30;
+}
+document.getElementById('submit').addEventListener('click',()=>{
+ let score=0; questions.forEach((q,i)=>{if(answers[i]===q.a)score++;});
+ document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ const result=document.getElementById('result'); result.style.display='block';
+ const won=score>=25;
+ result.innerHTML=`<div class="qnum">Your result</div><div class="score ${won?'win':'lose'}">${score} / 30</div><h2 class="${won?'win':'lose'}">${won?'🏆 WINNER!':'Keep Learning!'}</h2><p>${won?'Congratulations! You are a Tunisia Heritage Expert.':'You need at least 25 correct answers to win. Try again!'}</p><p class="small">Correct answers: ${score} • Incorrect answers: ${30-score}</p><button class="primary" id="retry">Play Again</button>`;
+ document.getElementById('retry').addEventListener('click',()=>location.reload());
+ result.scrollIntoView({behavior:'smooth'});
+});
+</script></body></html>
